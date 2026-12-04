@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # One image for every service (OPS-01): the API, worker, console, respondent
 # app and the database migration job run the same build with different
-# commands (see infra/production/docker-compose.yml).
+# commands (the platform manifest form-builder.yaml; docs/aws-deployment.md).
 
 FROM node:24.21.0-bookworm-slim AS build
 ENV CI=true NEXT_TELEMETRY_DISABLED=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0

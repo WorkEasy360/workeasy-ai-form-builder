@@ -1,5 +1,5 @@
 # Deploys to the WorkEasy360 platform (product "form-builder", host shared-1,
-# Mumbai; docs/deployment.md). Every push to main whose CI run passes is built
+# Mumbai; docs/aws-deployment.md). Every push to main whose CI run passes is built
 # into one amd64 image, pushed to Amazon ECR and deployed by digest with the
 # Systems Manager document WE360-Deploy-form-builder, which runs the platform's
 # deploy-project.sh on the host (migrate -> recreate -> health checks ->

@@ -9,6 +9,3 @@
 .env
 .env.*
 !.env.example
-infra/production/.env
-infra/production/.env.*
-infra/production/releases.log
