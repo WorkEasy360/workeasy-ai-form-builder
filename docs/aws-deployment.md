@@ -4,8 +4,10 @@ Production runs on the WorkEasy360 platform: the shared host `shared-1` in Mumba
 
 ```
 Browsers ── Cloudflare ── Cloudflare Tunnel ──> gateway (Caddy) on shared-1
-                                                 ├─ forms-admin.workeasy360.com ─> console :3000 ─┐
-                                                 └─ forms.workeasy360.com       ─> respondent :3001 ┴─> api :4000 ─> postgres (own container)
+                                                 forms.workeasy360.com
+                                                 ├─ /f/*, /public/*, /_respondent/* ─> respondent :3001 ─┐
+                                                 └─ everything else                 ─> console :3000    ┴─> api :4000 ─> postgres (own container)
+                                                 forms-admin.workeasy360.com (former) ─> console: 308 to forms.workeasy360.com
                                                                                                          worker ─> shared ClamAV, SMTP, webhooks
 Browsers ── presigned HTTPS ──> S3, ap-southeast-1: uploads, files, exports, deletion ledger
 
@@ -15,6 +17,8 @@ GitHub push to main → CI passes → "Deploy" workflow (.github/workflows/deplo
     → Systems Manager document WE360-Deploy-form-builder on the host tagged we360:host=shared-1
     → deploy-project.sh → check https://forms-admin.workeasy360.com/healthz and https://forms.workeasy360.com/healthz
 ```
+
+**One hostname.** People create forms in the console at `https://forms.workeasy360.com` and fill them in at `https://forms.workeasy360.com/f/<form>`. The gateway routes by path; the respondent app serves its own assets under `/_respondent/` (`assetPrefix`) so the console keeps `/_next/`. The two apps still use separate session cookies (`__Host-we_session`, `__Host-we_respondent`). Sharing one origin was the owner's decision on 2026-12-04, against docs/06's separate-origins recommendation: form pages, which show author content and may be embedded anywhere, now share an origin with the signed-in console. `CONSOLE_LEGACY_HOSTS=forms-admin.workeasy360.com` makes the console redirect the former address (path and query kept, `/healthz` excepted), so links already sent keep working.
 
 The host has no open ports and no SSH: traffic arrives through the tunnel, administration goes through AWS Systems Manager. GitHub holds no AWS keys and no app settings.
 

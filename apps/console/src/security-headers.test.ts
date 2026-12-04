@@ -24,6 +24,12 @@ describe("console security headers", () => {
   });
 });
 
+describe("respondent assets", () => {
+  it("are served under /_respondent/, so the console can own /_next/ on the shared hostname", () => {
+    expect(respondentConfig.assetPrefix).toBe("/_respondent");
+  });
+});
+
 describe("respondent security headers", () => {
   it("lets only published form pages be embedded", async () => {
     expect((await headersFor(respondentConfig, "/f/f-abc123def456"))["Content-Security-Policy"]).toBe("frame-ancestors *");

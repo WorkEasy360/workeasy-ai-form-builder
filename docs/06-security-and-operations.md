@@ -2,7 +2,7 @@
 
 ## 1. Authentication and session design
 
-Recommended shared Workeasy login uses OIDC authorization code flow with PKCE, issuer/audience/signature validation, state/nonce, and server-managed HttpOnly Secure cookies. Existing identity contracts remain unconfirmed. Map issuer+subject to user and external organization to tenant; verify organization membership server-side. Do not infer tenant from email domain alone. Separate console and respondent origins/cookies; do not use broad parent-domain cookies across untrusted custom domains.
+Recommended shared Workeasy login uses OIDC authorization code flow with PKCE, issuer/audience/signature validation, state/nonce, and server-managed HttpOnly Secure cookies. Existing identity contracts remain unconfirmed. Map issuer+subject to user and external organization to tenant; verify organization membership server-side. Do not infer tenant from email domain alone. Separate console and respondent origins/cookies; do not use broad parent-domain cookies across untrusted custom domains. (Production deviates on origins by the owner's decision of 2026-12-04: console and form pages share `forms.workeasy360.com`, routed by path; the cookies stay separate. See docs/aws-deployment.md.)
 
 SSO is not a dependency for initial local development: use a local OIDC-compatible test provider and fixtures. A temporary mock identity mechanism must be impossible to enable in production. Role and connection revocation must take effect for new requests immediately or within a documented cache TTL; high-risk changes invalidate sessions.
 

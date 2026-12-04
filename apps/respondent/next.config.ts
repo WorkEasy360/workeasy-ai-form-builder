@@ -5,6 +5,11 @@ const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:4000";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Production serves the console and this app on one hostname: the gateway
+  // sends /f/*, /public/* and /_respondent/* here and everything else to the
+  // console, so this app's scripts and styles must not live under the
+  // console's /_next/ (docs/aws-deployment.md).
+  assetPrefix: "/_respondent",
   experimental: {
     // Next 16's dev MCP server records every log line to .next/dev/logs. In this
     // monorepo the repo-wide watcher sees those writes and reloads the page,
